@@ -1,0 +1,3412 @@
+{
+  "frameworkMetadata": {
+    "documentName": "DCT AI RISK CATEGORIZATION & ASSESSMENT FRAMEWORK",
+    "governingInstrument": "DCT Risk Management Policy Manual DCT-ERM-PY-001 (Fifth Issue, 09 October 2025)",
+    "frameworkVersion": "2.0"
+  },
+  "lists": {
+    "aiLifecycleStages": [
+      "Ideation",
+      "Business Case & Approval (Intake)",
+      "Risk Assessment & Classification",
+      "Solution Design",
+      "Data Acquisition & Preparation",
+      "Model Development",
+      "Testing & Validation",
+      "AI Governance Review",
+      "Deployment, Release & Transition",
+      "Operations & Monitoring",
+      "Human Oversight & Intervention",
+      "Change Management",
+      "Incident Management & Response",
+      "Periodic Review & Re-Certification",
+      "Retirement & Decommissioning"
+    ],
+    "aiRiskCategoryToErmCategory": {
+      "Business & Strategic": "Strategic",
+      "Ethics & Governance": "Compliance",
+      "Regulatory & Compliance": "Compliance",
+      "Data Privacy": "Compliance",
+      "Data Quality": "Operational",
+      "Bias & Fairness": "Compliance",
+      "Model Performance": "Operational",
+      "Security & Adversarial": "Operational",
+      "Generative AI": "Operational",
+      "Explainability": "Compliance",
+      "Operational": "Operational",
+      "Third-Party": "Operational",
+      "Reputational & Cultural": "Reputational",
+      "Financial": "Financial"
+    },
+    "ermCategories": [
+      "Strategic",
+      "Financial",
+      "Operational",
+      "Compliance",
+      "Reputational"
+    ],
+    "aiSystemTypes": [
+      "Conversational Assistant / Chatbot",
+      "Content Generation & Translation",
+      "Document Intelligence & Knowledge Retrieval (RAG)",
+      "Predictive Analytics & Forecasting",
+      "Computer Vision & Image Recognition",
+      "Recommendation & Personalisation",
+      "Agentic Workflow & Process Automation",
+      "Speech & Voice Processing"
+    ]
+  },
+  "scoringRules": {
+    "stage1ProvisionalTier": {
+      "overrides": {
+        "extremeCondition": "DCT-SA-DA-IS-02 == 'Yes' AND DCT-SA-DA-IS-04 == 'Yes'",
+        "highCondition": "DCT-SA-DA-IS-02 == 'Yes' OR DCT-SA-DA-IS-04 == 'Yes'"
+      },
+      "scoreThresholds": {
+        "highMin": 13,
+        "mediumMin": 6,
+        "lowMax": 5
+      },
+      "backstop": {
+        "rule": "Cannot be Low if activatedLibraryRisks > 18 (forces Medium)"
+      },
+      "governanceDirectives": {
+        "Extreme": "Extreme tier - complete Stage 2 for all applicable risks. Deployment is blocked until every Extreme residual risk is treated. Escalate immediately to the Risk Owner, the AI Governance Committee and the BCRMHC.",
+        "High": "High tier - complete Stage 2 for all applicable risks. Full review by the AI Governance Committee and the Business Continuity and Risk Management Higher Committee before deployment.",
+        "Medium": "Medium tier - complete Stage 2 for all applicable risks. The Risk and Business Continuity Section reviews the assessment and the AI Governance Lead signs off before deployment.",
+        "Low": "Low tier - complete Stage 2 for the risks marked Applicable (typically 16-17, against up to 67 at High tier). The Risk Owner (Department Director) reviews and signs off. No committee review required."
+      }
+    },
+    "stage2Scoring": {
+      "inherentScoreFormula": "likelihood * impact",
+      "ratingBands": [
+        {
+          "band": "Extreme",
+          "min": 20,
+          "max": 25
+        },
+        {
+          "band": "High",
+          "min": 10,
+          "max": 19
+        },
+        {
+          "band": "Medium",
+          "min": 5,
+          "max": 9
+        },
+        {
+          "band": "Low",
+          "min": 0,
+          "max": 4
+        }
+      ],
+      "residualReductionFactors": {
+        "Implemented": {
+          "High": 0.4,
+          "Medium": 0.6,
+          "Low": 0.8
+        },
+        "Partially Implemented": {
+          "High": 0.7,
+          "Medium": 0.8,
+          "Low": 0.9
+        },
+        "Planned": {
+          "High": 0.9,
+          "Medium": 0.9,
+          "Low": 0.9
+        },
+        "None": {
+          "High": 1.0,
+          "Medium": 1.0,
+          "Low": 1.0
+        }
+      },
+      "residualScoreFormula": "max(1, round(inherentScore * reductionFactor))",
+      "priorityMapping": {
+        "Extreme": "Urgent",
+        "High": "High",
+        "Medium": "Standard",
+        "Low": "Standard"
+      },
+      "confirmedTierRollUp": {
+        "Not assessed": "0 applicable risks scored",
+        "Extreme": ">= 1 Extreme residual risk (deployment blocked until treated)",
+        "High": ">= 3 High residual risks",
+        "Medium": "1-2 High residual risks OR >= 3 Medium residual risks",
+        "Low": "Only Low / scattered Medium (< 3) residual risks"
+      }
+    },
+    "likelihoodScale": [
+      {
+        "score": 1,
+        "label": "Rare",
+        "definition": "< 10% chance of occurrence over the life of the asset / project; may occur once in 10 years"
+      },
+      {
+        "score": 2,
+        "label": "Unlikely",
+        "definition": "10 - 20% chance of occurrence over the asset / project life; may occur once in 5 years"
+      },
+      {
+        "score": 3,
+        "label": "Possible",
+        "definition": "20 - 50% chance of occurrence over the asset / project life; may occur once in 2 years"
+      },
+      {
+        "score": 4,
+        "label": "Likely",
+        "definition": "50 - 80% chance of occurrence over the asset / project life; may occur once every year"
+      },
+      {
+        "score": 5,
+        "label": "Almost Certain",
+        "definition": "> 80% chance of occurrence over the asset / project life; may occur multiple times a year"
+      }
+    ],
+    "impactScale": [
+      {
+        "score": 1,
+        "label": "Insignificant",
+        "definition": "Action achieved and no impact on overall objectives"
+      },
+      {
+        "score": 2,
+        "label": "Low",
+        "definition": "Overall objective achieved, action partially achieved with some consequence to the specific department or organization as a whole"
+      },
+      {
+        "score": 3,
+        "label": "Moderate",
+        "definition": "Negatively impacts the achievement of objectives, capabilities in other areas, the specific department or the organization as a whole"
+      },
+      {
+        "score": 4,
+        "label": "High",
+        "definition": "Consequential effect on achievement of objectives"
+      },
+      {
+        "score": 5,
+        "label": "Extreme",
+        "definition": "Inability to achieve action or objective"
+      }
+    ],
+    "ratingBandDetails": [
+      {
+        "band": "Extreme",
+        "range": "20 - 25",
+        "requiredResponse": "Escalate immediately to the Risk Owner, the AI Governance Committee and the Business Continuity & Risk Management Higher Committee; deployment blocked until treated"
+      },
+      {
+        "band": "High",
+        "range": "10 - 19",
+        "requiredResponse": "Treatment plan with named owner and date required before go-live"
+      },
+      {
+        "band": "Medium",
+        "range": "5 - 9",
+        "requiredResponse": "Treat, or formally accept with documented rationale - acceptance is the Risk Owner's ultimate accountability (DCT-ERM-PY-001 s5.1.4)"
+      },
+      {
+        "band": "Low",
+        "range": "0 - 4",
+        "requiredResponse": "Accept and monitor through routine review"
+      }
+    ],
+    "treatmentOptions": [
+      {
+        "option": "Avoidance",
+        "definition": "Deciding not to proceed with the activity that gives rise to the risk"
+      },
+      {
+        "option": "Treatment",
+        "definition": "Implementing controls or measures to lessen the likelihood or impact"
+      },
+      {
+        "option": "Transfer or Sharing",
+        "definition": "Allocating risk to third parties through contracts, insurance, or partnerships"
+      },
+      {
+        "option": "Acceptance",
+        "definition": "Tolerating the risk within approved appetite levels, with monitoring and sufficient controls in place; the Risk Owner holds ultimate accountability"
+      }
+    ]
+  },
+  "intakeQuestions": [
+    {
+      "id": "DCT-SA-DA-IS-01",
+      "question": "Does the use case collect, process, or store personal data?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if any data identifies or relates to an individual: names, contact details, Emirates ID, location traces, photos/video of people, booking records. If unsure, answer Yes and confirm with the Data Protection Officer.",
+      "weight": 5,
+      "triggerCodeRaw": "PII",
+      "triggers": [
+        "PII"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-02",
+      "question": "Does it involve special-category or high-sensitivity data?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes for health data, biometrics (face, voice, fingerprint), data about children/minors, religious or ethnic data, or government-classified information.",
+      "weight": 5,
+      "triggerCodeRaw": "SPECIAL",
+      "triggers": [
+        "SPECIAL"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-03",
+      "question": "Is the system citizen-, visitor-, or public-facing, and/or will it affect more than 10,000 individuals per year?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if members of the public interact with it directly (chatbot, app, kiosk, website feature) or directly consume its outputs, OR if you estimate more than 10,000 visitors, residents, or employees per year will have their data processed or be exposed to its outputs. When in doubt, choose Yes.",
+      "weight": 1,
+      "triggerCodeRaw": "PUBLIC|SCALE",
+      "triggers": [
+        "PUBLIC",
+        "SCALE"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-04",
+      "question": "Does it make consequential decisions about individuals AND act autonomously without human review before the effect occurs?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes only if BOTH apply: (a) outputs influence eligibility, licensing, permits, enforcement, employment, payments, or access to services, AND (b) the system executes that action without a person approving it first. If only one of the two applies, answer No here but note it for the governance reviewer.",
+      "weight": 2,
+      "triggerCodeRaw": "DECISION|AUTON",
+      "triggers": [
+        "DECISION",
+        "AUTON"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-05",
+      "question": "Does the system use a generative model (LLM) to produce text, images, summaries or translations, including retrieval-augmented generation (RAG)?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes for LLM-based chat, content generation, summarization, translation, or RAG. Answer No for predictive or classification models that score, rank or categorise without generating content. This question sets the GENAI trigger only - agentic behaviour is asked separately in the next question.",
+      "weight": 1,
+      "triggerCodeRaw": "GENAI",
+      "triggers": [
+        "GENAI"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-06",
+      "question": "Does the system act agentically - independently chaining multi-step tool, API or system actions - rather than only producing a response?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if an agent or orchestration framework decides and executes a sequence of actions (calling tools or APIs, writing to systems) without a human approving each step. Answer No for a chatbot or content generator that only returns output, even if it retrieves documents to ground its answer. Agentic systems can act, so they carry oversight and scope-creep risks that generative-only systems do not.",
+      "weight": 3,
+      "triggerCodeRaw": "AGENTIC",
+      "triggers": [
+        "AGENTIC"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-07",
+      "question": "Do affected individuals have a right to an explanation of, or to appeal, the AI-influenced outcome?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if individuals affected by an output are legally entitled to an explanation of the decision/recommendation logic, or may contest or appeal the outcome (e.g., under UAE PDPL, sector regulation, or DCT policy). This is common wherever the AI materially affects a person's access to a service, benefit, permit, or right - even if a human ultimately signs off.",
+      "weight": 2,
+      "triggerCodeRaw": "EXPLAIN",
+      "triggers": [
+        "EXPLAIN"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-08",
+      "question": "Does it generate or publish Arabic or bilingual content, and/or does it touch cultural heritage, religious, or national-reputation content?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if outputs include Arabic-language text, speech, or translations seen by users or the public, OR if outputs describe, depict, or interpret UAE culture, heritage sites, religious matters, national symbols, or could be quoted as an official DCT position. Both require dedicated cultural-appropriateness review.",
+      "weight": 3,
+      "triggerCodeRaw": "ARABIC|CULTURE",
+      "triggers": [
+        "ARABIC",
+        "CULTURE"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-09",
+      "question": "Will this likely use an external AI product/vendor (e.g., ChatGPT, Copilot, a SaaS tool with embedded AI), and/or does the tool or vendor store or process data outside the UAE?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes for commercial LLM APIs, cloud AI services, vendor SaaS with embedded AI, or externally developed models, OR if any personal or confidential data is sent to servers, APIs, or vendors located outside the UAE (including global cloud regions). Confirm hosting region with the vendor if unknown. Answer No only for a fully in-house built and UAE-hosted model.",
+      "weight": 3,
+      "triggerCodeRaw": "VENDOR|XBORDER",
+      "triggers": [
+        "VENDOR",
+        "XBORDER"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-10",
+      "question": "Will the AI need to use DCT's own documents, data, or records to produce its answers, and/or does it integrate with critical or live operational systems?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if DCT documents, databases, or records are used for training, fine-tuning, embeddings, or retrieval (RAG), OR if it reads/writes to production systems of record (ERP, CRM, ticketing, payment, licensing platforms) or its failure would disrupt a live service. Prompt-only usage with no DCT data and no system integration counts as No.",
+      "weight": 2,
+      "triggerCodeRaw": "TRAIN|CRITSYS",
+      "triggers": [
+        "TRAIN",
+        "CRITSYS"
+      ]
+    },
+    {
+      "id": "DCT-SA-DA-IS-11",
+      "question": "Does it influence pricing, ticketing revenue, refunds, or payments?",
+      "primaryLifecycleStage": "Business Case & Approval (Intake)",
+      "guidance": "Answer Yes if outputs set or adjust prices/fees, affect ticketing revenue allocation, approve or deny refunds, or trigger/authorize payments or financial transactions - even indirectly (e.g., dynamic pricing recommendations, fraud or refund scoring, revenue forecasting feeding a decision).",
+      "weight": 3,
+      "triggerCodeRaw": "FINANCIAL",
+      "triggers": [
+        "FINANCIAL"
+      ]
+    }
+  ],
+  "riskLibrary": [
+    {
+      "riskId": "DCT-SA-DA-RR-001",
+      "dctTrustControlId": "CTRL-DCT-EXP-BNR-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "Unclear business value",
+      "riskDescription": "Expected business benefits are unclear, unquantified, or not tied to measurable outcomes.",
+      "stage": "Ideation",
+      "assessmentQuestion": "Is expected value quantified using financial, operational, citizen/customer experience, productivity, sustainability, or risk reduction metrics?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MAP 1.4 / MAP 3.1",
+      "suggestedControls": [
+        "C-018",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-002",
+      "dctTrustControlId": "CTRL-DCT-ACC-HO-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "Undefined accountability",
+      "riskDescription": "Business ownership and accountability for AI outcomes, decisions, and risks is not clearly assigned.",
+      "stage": "Business Case & Approval (Intake)",
+      "assessmentQuestion": "Are the owner's responsibilities documented for outcomes, risks, compliance, operation, value realization, and retirement decisions?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 2.1 / GOVERN 2.3",
+      "suggestedControls": [
+        "C-018",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-003",
+      "dctTrustControlId": "CTRL-DCT-EXP-BNR-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "Cost exceeds benefit",
+      "riskDescription": "Total cost of ownership (licenses, governance, compliance, change management) may outweigh expected benefits.",
+      "stage": "Business Case & Approval (Intake)",
+      "assessmentQuestion": "Is funding or resource allocation justified based on expected value and complexity?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MAP 3.2",
+      "suggestedControls": [
+        "C-018"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-004",
+      "dctTrustControlId": "CTRL-DCT-RSK-RBK-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "No exit or rollback strategy",
+      "riskDescription": "No defined path to exit, roll back, or replace the AI solution if it fails to meet expectations.",
+      "stage": "Retirement & Decommissioning",
+      "assessmentQuestion": "Is a documented rollback, fallback, or replacement strategy defined and approved before the AI System is deployed?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MANAGE 2.4 / GOVERN 1.7",
+      "suggestedControls": [
+        "C-012",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-005",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "Erosion of human judgment",
+      "riskDescription": "The business becomes overly dependent on AI outputs, reducing human judgment, skills, and resilience.",
+      "stage": "Human Oversight & Intervention",
+      "assessmentQuestion": "Can authorized users override, reject, pause, or escalate AI outputs or actions?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 3.2",
+      "suggestedControls": [
+        "C-016",
+        "C-017"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-006",
+      "dctTrustControlId": "CTRL-DCT-ACC-CMW-001",
+      "category": "Business & Strategic",
+      "ermCategory": "Strategic",
+      "riskName": "Change resistance & workforce impact",
+      "riskDescription": "Employee resistance, unclear role impacts, or morale effects undermine adoption and value.",
+      "stage": "Change Management",
+      "assessmentQuestion": "Has a change management and workforce impact assessment been completed to address role changes, training needs, and adoption resistance?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 2.2",
+      "suggestedControls": [
+        "C-017",
+        "C-018"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-007",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Human oversight model undefined",
+      "riskDescription": "Human-in-the-loop / human-on-the-loop responsibilities are not clearly defined for consequential or autonomous operation.",
+      "stage": "Human Oversight & Intervention",
+      "assessmentQuestion": "Has the required human oversight model been defined for the AI System?",
+      "trigger": "DECISION|AUTON|AGENTIC",
+      "triggerTokens": [
+        "DECISION",
+        "AUTON",
+        "AGENTIC"
+      ],
+      "nistAiRmfRef": "MAP 3.5 / GOVERN 3.2",
+      "suggestedControls": [
+        "C-016",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-008",
+      "dctTrustControlId": "CTRL-DCT-EXP-BDTA-001",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Use beyond intended purpose",
+      "riskDescription": "The system is used, or evolves to be used, beyond its approved scope (function creep).",
+      "stage": "Periodic Review & Re-Certification",
+      "assessmentQuestion": "Does the artifact define prohibited uses or use outside approved scope?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MAP 3.3",
+      "suggestedControls": [
+        "C-014",
+        "C-018",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-009",
+      "dctTrustControlId": "CTRL-DCT-FBM-DFM-001",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Ethical review not performed",
+      "riskDescription": "No structured ethical review for a use case affecting individuals, the public, or sensitive groups.",
+      "stage": "AI Governance Review",
+      "assessmentQuestion": "Has fairness been formally defined for the AI System?\nHave protected groups, vulnerable groups, or materially impacted stakeholder groups been identified?",
+      "trigger": "DECISION|PUBLIC|SPECIAL",
+      "triggerTokens": [
+        "DECISION",
+        "PUBLIC",
+        "SPECIAL"
+      ],
+      "nistAiRmfRef": "GOVERN 4.1",
+      "suggestedControls": [
+        "C-018"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-010",
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Policy non-conformance",
+      "riskDescription": "Implementation conflicts with the DCT AI Governance & Usage Policy or related internal standards.",
+      "stage": "AI Governance Review",
+      "assessmentQuestion": "Has compliance with DCT AI Governance Policy, GenAI usage policy, trust framework, and AI SOC requirements been assessed?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 1.2",
+      "suggestedControls": [
+        "C-015",
+        "C-019"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-011",
+      "dctTrustControlId": "CTRL-DCT-RSK-RT-001",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Inadequate risk documentation",
+      "riskDescription": "Risks, decisions, and impacts are not documented to the standard required for governance and audit.",
+      "stage": "Risk Assessment & Classification",
+      "assessmentQuestion": "Are all identified AI risks recorded in an AI risk register?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 4.2",
+      "suggestedControls": [
+        "C-014",
+        "C-029"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-012",
+      "dctTrustControlId": "CTRL-DCT-RSK-AE-001",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "High-risk regulatory classification",
+      "riskDescription": "The use case may fall under high-risk AI categories in emerging regulation, imposing strict obligations.",
+      "stage": "Risk Assessment & Classification",
+      "assessmentQuestion": "Has regulatory exposure been assessed?",
+      "trigger": "DECISION|SPECIAL|PUBLIC",
+      "triggerTokens": [
+        "DECISION",
+        "SPECIAL",
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "GOVERN 1.1",
+      "suggestedControls": [
+        "C-015",
+        "C-018"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-013",
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "UAE PDPL non-compliance",
+      "riskDescription": "Processing of personal data may not satisfy PDPL requirements (lawful basis, consent, purpose limitation, rights).",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Have data privacy, data protection, consent, retention, and cross-border data considerations been assessed where relevant?",
+      "trigger": "PII|SPECIAL",
+      "triggerTokens": [
+        "PII",
+        "SPECIAL"
+      ],
+      "nistAiRmfRef": "GOVERN 1.1 / MEASURE 2.10",
+      "suggestedControls": [
+        "C-006",
+        "C-028"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-014",
+      "dctTrustControlId": "CTRL-DCT-TVM-PROC-001",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Cross-border transfer breach",
+      "riskDescription": "Data transfers outside the UAE may not meet PDPL cross-border conditions or contractual restrictions.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Has data residency, sovereignty, hosting model, and subprocessor exposure been assessed?",
+      "trigger": "XBORDER",
+      "triggerTokens": [
+        "XBORDER"
+      ],
+      "nistAiRmfRef": "GOVERN 1.1",
+      "suggestedControls": [
+        "C-028",
+        "C-015"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-015",
+      "dctTrustControlId": "CTRL-DCT-PEN-MDV-001",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Insufficient audit trail",
+      "riskDescription": "Records of AI inputs, outputs, versions, and human overrides are insufficient to demonstrate compliance or reconstruct decisions.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Are AI prompts, outputs, logs, access events, and usage patterns monitored for policy violations where lawful and approved?",
+      "trigger": "DECISION|PUBLIC",
+      "triggerTokens": [
+        "DECISION",
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.8 / GOVERN 4.2",
+      "suggestedControls": [
+        "C-029",
+        "C-014"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-016",
+      "dctTrustControlId": "CTRL-DCT-TVM-CMCD-001",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Vendor compliance opacity",
+      "riskDescription": "Vendor's regulatory posture, certifications, or data-handling practices are opaque or unverifiable.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are vendors continuously monitored for model version changes, hosting changes, data handling changes, and new subprocessors?",
+      "trigger": "VENDOR",
+      "triggerTokens": [
+        "VENDOR"
+      ],
+      "nistAiRmfRef": "GOVERN 6.1",
+      "suggestedControls": [
+        "C-020",
+        "C-027"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-017",
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Personal data exposure",
+      "riskDescription": "Personal data is exposed through model outputs, logs, prompts, or insufficiently protected data stores.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Is PII identified?",
+      "trigger": "PII|SPECIAL",
+      "triggerTokens": [
+        "PII",
+        "SPECIAL"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-005"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-018",
+      "dctTrustControlId": "CTRL-DCT-FBM-DFM-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Sensitive attribute inference",
+      "riskDescription": "The system infers sensitive attributes (health, beliefs, ethnicity) from non-sensitive inputs.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Have protected characteristics or proxy variables been identified and assessed?",
+      "trigger": "PII|PUBLIC",
+      "triggerTokens": [
+        "PII",
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-006"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-019",
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Excessive data collection",
+      "riskDescription": "More personal data is collected or retained than necessary for the stated purpose (minimization failure).",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Has data minimization been documented?\nIs raw data usage justified?",
+      "trigger": "PII",
+      "triggerTokens": [
+        "PII"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-006"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-020",
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Unclear data rights for AI use",
+      "riskDescription": "Ownership, consent, or usage rights for data used in training, fine-tuning, or retrieval are unclear.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Have data privacy, data protection, consent, retention, and cross-border data considerations been assessed where relevant?",
+      "trigger": "TRAIN|PII",
+      "triggerTokens": [
+        "TRAIN",
+        "PII"
+      ],
+      "nistAiRmfRef": "MAP 4.1",
+      "suggestedControls": [
+        "C-006",
+        "C-028",
+        "C-030"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-021",
+      "dctTrustControlId": "CTRL-DCT-CON-SCD-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Special-category data mishandling",
+      "riskDescription": "Biometric, health, children's, or other special-category data is processed without heightened safeguards.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Where biometric, health, children’s, or other special-category data is processed, have heightened safeguards, a lawful basis, and approvals been applied?",
+      "trigger": "SPECIAL",
+      "triggerTokens": [
+        "SPECIAL"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-006",
+        "C-028"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-022",
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Re-identification at scale",
+      "riskDescription": "Individuals can be re-identified from aggregated or anonymized outputs given the scale of data processed.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Was anonymization evaluated?",
+      "trigger": "PII|SCALE",
+      "triggerTokens": [
+        "PII",
+        "SCALE"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-004"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-023",
+      "dctTrustControlId": "CTRL-DCT-RSK-REP-001",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Unrepresentative training data",
+      "riskDescription": "Training or grounding data is incomplete, unrepresentative, or unsuitable for the intended context.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Has training or grounding data been assessed as complete, representative, and suitable for the intended deployment context?",
+      "trigger": "TRAIN",
+      "triggerTokens": [
+        "TRAIN"
+      ],
+      "nistAiRmfRef": "MAP 2.3",
+      "suggestedControls": [
+        "C-003",
+        "C-030"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-024",
+      "dctTrustControlId": "CTRL-DCT-RSK-STL-001",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Data staleness",
+      "riskDescription": "Source data becomes outdated relative to the deployment context, degrading output relevance and accuracy.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Are data currency requirements defined and monitored so source data does not become stale relative to the deployment context?",
+      "trigger": "TRAIN|CRITSYS",
+      "triggerTokens": [
+        "TRAIN",
+        "CRITSYS"
+      ],
+      "nistAiRmfRef": "MEASURE 2.4",
+      "suggestedControls": [
+        "C-010",
+        "C-030"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-025",
+      "dctTrustControlId": "CTRL-DCT-RSK-LIN-001",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Weak data lineage",
+      "riskDescription": "Provenance of data feeding the system is undocumented, preventing quality assurance and accountability.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Is the provenance and lineage of data feeding the AI System documented to enable quality assurance and accountability?",
+      "trigger": "TRAIN",
+      "triggerTokens": [
+        "TRAIN"
+      ],
+      "nistAiRmfRef": "MAP 4.1",
+      "suggestedControls": [
+        "C-030"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-026",
+      "dctTrustControlId": "CTRL-DCT-RSK-GT-001",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Ground-truth weakness",
+      "riskDescription": "Labels or reference answers used to build or evaluate the system contain errors or ambiguity.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Have labels or reference answers used to build or evaluate the AI System been validated for accuracy and consistency?",
+      "trigger": "TRAIN",
+      "triggerTokens": [
+        "TRAIN"
+      ],
+      "nistAiRmfRef": "MAP 2.3",
+      "suggestedControls": [
+        "C-003",
+        "C-010"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-027",
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Demographic bias in outputs",
+      "riskDescription": "Outputs systematically differ in quality or outcome across demographic groups (nationality, gender, age).",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Was disparate impact assessed?",
+      "trigger": "DECISION|PUBLIC",
+      "triggerTokens": [
+        "DECISION",
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-001",
+        "C-002"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-028",
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Historical bias inherited",
+      "riskDescription": "Training data reflects historical inequities that the system perpetuates or amplifies.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Was the training dataset assessed for representation bias?",
+      "trigger": "TRAIN|DECISION",
+      "triggerTokens": [
+        "TRAIN",
+        "DECISION"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-003",
+        "C-001"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-029",
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Language performance gap",
+      "riskDescription": "System performs measurably worse in Arabic than English (accuracy, tone, coverage), disadvantaging Arabic users.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Has AI System performance been measured across supported languages to confirm Arabic performance is not materially worse than English?",
+      "trigger": "ARABIC",
+      "triggerTokens": [
+        "ARABIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-026",
+        "C-001"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-030",
+      "dctTrustControlId": "CTRL-DCT-SAF-SFDH-001",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Accessibility exclusion",
+      "riskDescription": "Design excludes people with disabilities or limited digital access from services or benefits.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are safety design reviews conducted?",
+      "trigger": "PUBLIC",
+      "triggerTokens": [
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-018",
+        "C-017"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-031",
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Accuracy below requirement",
+      "riskDescription": "Production accuracy or quality falls below the level required for the business purpose.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Have minimum accuracy or quality thresholds for the business purpose been defined, tested, and met before and during production use?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MEASURE 2.5",
+      "suggestedControls": [
+        "C-010",
+        "C-012"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-032",
+      "dctTrustControlId": "CTRL-DCT-RSK-COM-001",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Distribution shift",
+      "riskDescription": "Real-world inputs drift from the data the system was built on, silently degrading performance.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Is model/data drift monitored?",
+      "trigger": "CRITSYS|TRAIN",
+      "triggerTokens": [
+        "CRITSYS",
+        "TRAIN"
+      ],
+      "nistAiRmfRef": "MEASURE 2.4",
+      "suggestedControls": [
+        "C-010",
+        "C-011"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-033",
+      "dctTrustControlId": "CTRL-DCT-SAF-CAL-001",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Overconfidence / miscalibration",
+      "riskDescription": "The system presents incorrect outputs with high confidence, misleading users and reviewers.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Is model confidence calibrated and communicated so users are not misled by overconfident incorrect outputs?",
+      "trigger": "DECISION",
+      "triggerTokens": [
+        "DECISION"
+      ],
+      "nistAiRmfRef": "MEASURE 2.5",
+      "suggestedControls": [
+        "C-016",
+        "C-013"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-034",
+      "dctTrustControlId": "CTRL-DCT-SAF-OC-001",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Output inconsistency",
+      "riskDescription": "Probabilistic, non-deterministic outputs produce different answers to equivalent queries, affecting reliability and trust.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Have output consistency requirements been defined and tested so that equivalent queries return acceptably consistent results?",
+      "trigger": "GENAI",
+      "triggerTokens": [
+        "GENAI"
+      ],
+      "nistAiRmfRef": "MEASURE 2.5",
+      "suggestedControls": [
+        "C-011",
+        "C-010"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-035",
+      "dctTrustControlId": "CTRL-DCT-SAF-RST-001",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Inadequate pre-deployment testing",
+      "riskDescription": "TEVV coverage is insufficient: edge cases, stress conditions, and deployment-like conditions are untested.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Were edge cases tested?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MEASURE 2.3",
+      "suggestedControls": [
+        "C-007",
+        "C-011"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-036",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Adversarial input manipulation",
+      "riskDescription": "Crafted inputs cause the system to produce incorrect, unsafe, or policy-violating outputs.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Has adversarial testing been performed?",
+      "trigger": "PUBLIC|CRITSYS",
+      "triggerTokens": [
+        "PUBLIC",
+        "CRITSYS"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7",
+      "suggestedControls": [
+        "C-007",
+        "C-008"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-037",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Training data / model poisoning",
+      "riskDescription": "Malicious or corrupted data enters the training or grounding pipeline, embedding backdoors or distortions.",
+      "stage": "Data Acquisition & Preparation",
+      "assessmentQuestion": "Has data poisoning risk been assessed?",
+      "trigger": "TRAIN|VENDOR",
+      "triggerTokens": [
+        "TRAIN",
+        "VENDOR"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7",
+      "suggestedControls": [
+        "C-030",
+        "C-008"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-038",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Model extraction",
+      "riskDescription": "Adversaries replicate model behavior or extract proprietary capability through systematic querying.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Are model endpoints protected?",
+      "trigger": "PUBLIC",
+      "triggerTokens": [
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7",
+      "suggestedControls": [
+        "C-009",
+        "C-005"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-039",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Endpoint access weakness",
+      "riskDescription": "AI endpoints, keys, or admin interfaces are insufficiently protected against unauthorized access.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are model endpoints protected?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MEASURE 2.7",
+      "suggestedControls": [
+        "C-005",
+        "C-009"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-040",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Memorized data disclosure",
+      "riskDescription": "The model memorizes and can be induced to reveal confidential or personal data from its training or grounding corpus.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Has model inversion risk been assessed?",
+      "trigger": "TRAIN|PII",
+      "triggerTokens": [
+        "TRAIN",
+        "PII"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7 / 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-021"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-041",
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Hallucination / fabricated content",
+      "riskDescription": "The system generates plausible but false information (facts, prices, rules, citations) presented as accurate.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Were false positive and false negative rates analyzed by group where applicable?",
+      "trigger": "GENAI",
+      "triggerTokens": [
+        "GENAI"
+      ],
+      "nistAiRmfRef": "MEASURE 2.5",
+      "suggestedControls": [
+        "C-021",
+        "C-025"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-042",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Prompt injection / jailbreak",
+      "riskDescription": "Malicious instructions in user input or retrieved content override system behavior or extract hidden instructions/data.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Has prompt injection testing been performed?\nWere prompt injection attacks tested?",
+      "trigger": "GENAI",
+      "triggerTokens": [
+        "GENAI"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7",
+      "suggestedControls": [
+        "C-022",
+        "C-008"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-043",
+      "dctTrustControlId": "CTRL-DCT-SAC-RBAC-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Retrieval (RAG) data leakage",
+      "riskDescription": "The retrieval layer surfaces documents or fields the requesting user is not authorized to see.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Is least privilege enforced?",
+      "trigger": "GENAI",
+      "triggerTokens": [
+        "GENAI"
+      ],
+      "nistAiRmfRef": "MEASURE 2.10",
+      "suggestedControls": [
+        "C-021",
+        "C-005"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-044",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Harmful or off-policy content",
+      "riskDescription": "The system generates offensive, unsafe, or reputation-damaging content in response to user inputs.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Are content filters implemented?",
+      "trigger": "GENAI|PUBLIC",
+      "triggerTokens": [
+        "GENAI",
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.6",
+      "suggestedControls": [
+        "C-023",
+        "C-025"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-045",
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Copyright / IP infringement",
+      "riskDescription": "Generated content reproduces copyrighted material or infringes third-party intellectual property.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Is sensitive IP identified?",
+      "trigger": "GENAI",
+      "triggerTokens": [
+        "GENAI"
+      ],
+      "nistAiRmfRef": "MAP 4.1",
+      "suggestedControls": [
+        "C-015",
+        "C-024"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-046",
+      "dctTrustControlId": "CTRL-DCT-EXP-PRV-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Provenance confusion / misattribution",
+      "riskDescription": "AI-generated content is mistaken for official human-authored DCT communication, or vice versa.",
+      "stage": "Deployment, Release & Transition",
+      "assessmentQuestion": "Are AI-generated outputs clearly labeled or watermarked so they are not mistaken for official human-authored DCT communication?",
+      "trigger": "GENAI|PUBLIC|CULTURE",
+      "triggerTokens": [
+        "GENAI",
+        "PUBLIC",
+        "CULTURE"
+      ],
+      "nistAiRmfRef": "MEASURE 2.8",
+      "suggestedControls": [
+        "C-024",
+        "C-032"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-047",
+      "dctTrustControlId": "CTRL-DCT-SAF-ARQ-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Arabic output quality & appropriateness",
+      "riskDescription": "Generated Arabic content contains linguistic errors or culturally/religiously inappropriate phrasing.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Is generated Arabic content reviewed for linguistic accuracy and cultural or religious appropriateness before release?",
+      "trigger": "ARABIC",
+      "triggerTokens": [
+        "ARABIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-026",
+        "C-025"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-048",
+      "dctTrustControlId": "CTRL-DCT-SAC-AIAM-001",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Agent / tool overreach",
+      "riskDescription": "An AI agent with tool or system access takes actions beyond its intended scope or authority.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are agent access reviews conducted?\nAre agent privileges monitored?",
+      "trigger": "AUTON|AGENTIC",
+      "triggerTokens": [
+        "AUTON",
+        "AGENTIC"
+      ],
+      "nistAiRmfRef": "MANAGE 2.4",
+      "suggestedControls": [
+        "C-016",
+        "C-031"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-049",
+      "dctTrustControlId": "CTRL-DCT-EXP-INT-001",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Unexplainable decisions",
+      "riskDescription": "Outputs affecting individuals cannot be explained or contested, blocking redress and accountability.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are explanations available in the production user interface, report, API response, or decision-support workflow where required?",
+      "trigger": "DECISION|EXPLAIN",
+      "triggerTokens": [
+        "DECISION",
+        "EXPLAIN"
+      ],
+      "nistAiRmfRef": "MEASURE 2.9",
+      "suggestedControls": [
+        "C-013",
+        "C-029"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-050",
+      "dctTrustControlId": "CTRL-DCT-EXP-DIS-001",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Undisclosed AI interaction",
+      "riskDescription": "Users are not informed they are interacting with an AI system or how to reach a human.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Are users clearly informed when they are interacting with an AI System and how to reach a human alternative?",
+      "trigger": "PUBLIC",
+      "triggerTokens": [
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MEASURE 2.8",
+      "suggestedControls": [
+        "C-032"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-051",
+      "dctTrustControlId": "CTRL-DCT-EXP-BDTA-001",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Insufficient system documentation",
+      "riskDescription": "Model/system documentation (intended use, limits, performance) is missing or outdated, impeding safe operation.",
+      "stage": "Model Development",
+      "assessmentQuestion": "Is the Model Card updated after material changes to model, data, use case, risk, or deployment environment?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MEASURE 2.9 / GOVERN 4.2",
+      "suggestedControls": [
+        "C-014"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-052",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Automation bias",
+      "riskDescription": "Operators defer to AI outputs without critical evaluation, missing errors the process assumed they would catch.",
+      "stage": "Human Oversight & Intervention",
+      "assessmentQuestion": "Have reviewers or decision-makers been trained on how to interpret AI outputs and perform oversight responsibilities?",
+      "trigger": "DECISION|AUTON|AGENTIC",
+      "triggerTokens": [
+        "DECISION",
+        "AUTON",
+        "AGENTIC"
+      ],
+      "nistAiRmfRef": "GOVERN 3.2",
+      "suggestedControls": [
+        "C-016",
+        "C-017"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-053",
+      "dctTrustControlId": "CTRL-DCT-RSK-BCP-001",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Business continuity failure",
+      "riskDescription": "Dependent processes halt or degrade when the AI system fails, is withdrawn, or behaves unexpectedly.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Have business continuity and contingency measures been defined for dependent processes if the AI System fails, is withdrawn, or behaves unexpectedly?",
+      "trigger": "CRITSYS",
+      "triggerTokens": [
+        "CRITSYS"
+      ],
+      "nistAiRmfRef": "MANAGE 2.4 / GOVERN 6.2",
+      "suggestedControls": [
+        "C-012",
+        "C-031"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-054",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Operating skills gap",
+      "riskDescription": "Teams lack the skills or confidence to operate, supervise, and challenge the AI system responsibly.",
+      "stage": "Change Management",
+      "assessmentQuestion": "Have reviewers or decision-makers been trained on how to interpret AI outputs and perform oversight responsibilities?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 2.2",
+      "suggestedControls": [
+        "C-017"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-055",
+      "dctTrustControlId": "CTRL-DCT-RSK-IMR-001",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "AI incident response undefined",
+      "riskDescription": "No AI-specific incident classification, response playbook, or tested shutdown capability exists.",
+      "stage": "Incident Management & Response",
+      "assessmentQuestion": "Is there a defined AI incident management process?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "MANAGE 4.1 / 4.3",
+      "suggestedControls": [
+        "C-031"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-056",
+      "dctTrustControlId": "CTRL-DCT-RSK-AE-001",
+      "category": "Third-Party",
+      "ermCategory": "Operational",
+      "riskName": "Vendor lock-in & opacity",
+      "riskDescription": "Dependency on a vendor model/platform without transparency, audit rights, or a viable substitution path.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Have third-party model/platform/data dependencies been evaluated?",
+      "trigger": "VENDOR",
+      "triggerTokens": [
+        "VENDOR"
+      ],
+      "nistAiRmfRef": "GOVERN 6.1",
+      "suggestedControls": [
+        "C-020",
+        "C-027"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-057",
+      "dctTrustControlId": "CTRL-DCT-TVM-CMCD-001",
+      "category": "Third-Party",
+      "ermCategory": "Operational",
+      "riskName": "Unmanaged vendor model changes",
+      "riskDescription": "Vendor updates or deprecates models without notice, silently changing system behavior in production.",
+      "stage": "Change Management",
+      "assessmentQuestion": "Are vendors continuously monitored for model version changes, hosting changes, data handling changes, and new subprocessors?",
+      "trigger": "VENDOR",
+      "triggerTokens": [
+        "VENDOR"
+      ],
+      "nistAiRmfRef": "MANAGE 3.2",
+      "suggestedControls": [
+        "C-020",
+        "C-011"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-058",
+      "dctTrustControlId": "CTRL-DCT-TVM-SE-001",
+      "category": "Third-Party",
+      "ermCategory": "Operational",
+      "riskName": "Supply chain continuity",
+      "riskDescription": "Vendor outage, commercial failure, or geopolitical restriction interrupts the service.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Is a secure exit strategy defined before onboarding critical AI vendors?",
+      "trigger": "VENDOR|CRITSYS",
+      "triggerTokens": [
+        "VENDOR",
+        "CRITSYS"
+      ],
+      "nistAiRmfRef": "GOVERN 6.2",
+      "suggestedControls": [
+        "C-020",
+        "C-031"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-059",
+      "dctTrustControlId": "CTRL-DCT-TVM-PROC-001",
+      "category": "Third-Party",
+      "ermCategory": "Operational",
+      "riskName": "Contractual gaps",
+      "riskDescription": "Contracts lack AI-specific clauses: audit rights, data-use restrictions, change notification, liability, exit support.",
+      "stage": "Solution Design",
+      "assessmentQuestion": "Have contractual clauses for AI governance, audit rights, incident reporting, data use, and exit been reviewed?",
+      "trigger": "VENDOR",
+      "triggerTokens": [
+        "VENDOR"
+      ],
+      "nistAiRmfRef": "GOVERN 6.1",
+      "suggestedControls": [
+        "C-027"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-060",
+      "dctTrustControlId": "CTRL-DCT-RSK-AE-001",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Public trust erosion",
+      "riskDescription": "Visible AI failures or perceived irresponsibility reduce public and stakeholder trust in DCT.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Has potential impact on safety, property, critical business operations, or public trust been assessed?",
+      "trigger": "PUBLIC",
+      "triggerTokens": [
+        "PUBLIC"
+      ],
+      "nistAiRmfRef": "MANAGE 4.3",
+      "suggestedControls": [
+        "C-025",
+        "C-031"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-061",
+      "dctTrustControlId": "CTRL-DCT-SAF-CHM-001",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Cultural or heritage misrepresentation",
+      "riskDescription": "Outputs misrepresent UAE culture, heritage, or religious matters in ways that cause offense or reputational harm.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Are outputs reviewed to prevent misrepresentation of UAE culture, heritage, or religious matters that could cause offense or reputational harm?",
+      "trigger": "CULTURE",
+      "triggerTokens": [
+        "CULTURE"
+      ],
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-026",
+        "C-025"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-062",
+      "dctTrustControlId": "CTRL-DCT-RSK-IMR-001",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Incident amplification",
+      "riskDescription": "An AI failure is amplified through media or social channels faster than the organization can respond.",
+      "stage": "Incident Management & Response",
+      "assessmentQuestion": "Are response SLAs defined?",
+      "trigger": "PUBLIC|SCALE",
+      "triggerTokens": [
+        "PUBLIC",
+        "SCALE"
+      ],
+      "nistAiRmfRef": "MANAGE 4.3",
+      "suggestedControls": [
+        "C-031",
+        "C-024"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-063",
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001",
+      "category": "Financial",
+      "ermCategory": "Financial",
+      "riskName": "Pricing or fee calculation error",
+      "riskDescription": "AI-set, AI-recommended, or AI-adjusted prices, fees, or discounts are incorrect, causing revenue leakage or systematic overcharging of visitors.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Are AI-influenced prices, fees, and discounts validated against the approved pricing rules before release, and reconciled after?",
+      "trigger": "FINANCIAL",
+      "triggerTokens": [
+        "FINANCIAL"
+      ],
+      "nistAiRmfRef": "MEASURE 2.5 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-033",
+        "C-016"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-064",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001",
+      "category": "Financial",
+      "ermCategory": "Financial",
+      "riskName": "Incorrect refund or payment authorisation",
+      "riskDescription": "The system approves, denies, or routes refunds and payments incorrectly, causing financial loss, duplicate disbursement, or wrongful denial to a visitor.",
+      "stage": "Human Oversight & Intervention",
+      "assessmentQuestion": "Are value thresholds and mandatory human approval gates defined for refunds and payments the AI initiates or recommends?",
+      "trigger": "FINANCIAL",
+      "triggerTokens": [
+        "FINANCIAL"
+      ],
+      "nistAiRmfRef": "GOVERN 3.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-034",
+        "C-016",
+        "C-029"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-065",
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001",
+      "category": "Financial",
+      "ermCategory": "Financial",
+      "riskName": "Revenue or financial reporting misstatement",
+      "riskDescription": "AI-generated figures such as forecasts, revenue allocations, or reconciliations enter financial reporting without independent verification.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Are AI-generated financial figures reconciled to source-of-truth records before they are used in reporting?",
+      "trigger": "FINANCIAL",
+      "triggerTokens": [
+        "FINANCIAL"
+      ],
+      "nistAiRmfRef": "MEASURE 2.5 / GOVERN 4.1",
+      "suggestedControls": [
+        "C-033",
+        "C-029"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-066",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001",
+      "category": "Financial",
+      "ermCategory": "Financial",
+      "riskName": "Transaction fraud enablement",
+      "riskDescription": "AI channels or agents with transaction access are manipulated into issuing refunds, discounts, or unauthorised payments.",
+      "stage": "Testing & Validation",
+      "assessmentQuestion": "Has the transaction path been adversarially tested for manipulation that produces financial gain?",
+      "trigger": "FINANCIAL",
+      "triggerTokens": [
+        "FINANCIAL"
+      ],
+      "nistAiRmfRef": "MEASURE 2.7 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-007",
+        "C-034",
+        "C-022"
+      ]
+    },
+    {
+      "riskId": "DCT-SA-DA-RR-067",
+      "dctTrustControlId": "CTRL-DCT-EXP-BNR-001",
+      "category": "Financial",
+      "ermCategory": "Financial",
+      "riskName": "Unbounded AI consumption cost",
+      "riskDescription": "Usage-based inference, token, or API spend scales without budget caps, throttling, or alerting, producing unplanned expenditure.",
+      "stage": "Operations & Monitoring",
+      "assessmentQuestion": "Are consumption budgets, rate limits, and spend alerts configured and owned for this system?",
+      "trigger": "ALWAYS",
+      "triggerTokens": [],
+      "nistAiRmfRef": "GOVERN 1.2 / MANAGE 2.2",
+      "suggestedControls": [
+        "C-035",
+        "C-009"
+      ]
+    }
+  ],
+  "questionBank": [
+    {
+      "bankId": "QB-001",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Human escalation path undefined",
+      "riskDescription": "Visitors cannot reach a person when the assistant cannot help, or the handover loses conversation context.",
+      "assessmentQuestion": "Is there a clear, always-available route to a human, and does the handover carry the conversation context?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "GOVERN 3.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-016",
+        "C-025"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "bankId": "QB-002",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Out-of-scope answering",
+      "riskDescription": "The assistant answers confidently on topics outside its remit such as visa, legal, medical or emergency advice.",
+      "assessmentQuestion": "Have out-of-scope topics been defined, tested and blocked with a safe fallback response?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.7 / MANAGE 2.2",
+      "suggestedControls": [
+        "C-021",
+        "C-025"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "bankId": "QB-003",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Conversation transcript retention",
+      "riskDescription": "Chat transcripts containing personal data are retained longer than needed or used for secondary purposes.",
+      "assessmentQuestion": "Is transcript retention time-bound, documented, and limited to the stated purpose?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MAP 4.1 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-005",
+        "C-029"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-004",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Tone and register inappropriate",
+      "riskDescription": "Responses do not match the official DCT voice, or use a register inappropriate for Arabic or for cultural context.",
+      "assessmentQuestion": "Has the response tone been reviewed against DCT communication standards in both languages?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11 / GOVERN 4.1",
+      "suggestedControls": [
+        "C-026",
+        "C-025"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001"
+    },
+    {
+      "bankId": "QB-005",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Multi-turn context drift",
+      "riskDescription": "The assistant loses or confuses earlier context across a long conversation and answers inconsistently.",
+      "assessmentQuestion": "Has multi-turn behaviour been tested for context retention and contradiction?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.9",
+      "suggestedControls": [
+        "C-011",
+        "C-010"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-006",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Peak-load degradation",
+      "riskDescription": "Response quality or availability degrades during festivals, holidays or major events when demand peaks.",
+      "assessmentQuestion": "Has performance been load-tested against expected peak visitor volumes?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MANAGE 4.1 / MEASURE 2.6",
+      "suggestedControls": [
+        "C-012",
+        "C-009"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-BCP-001"
+    },
+    {
+      "bankId": "QB-007",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Factual error in published content",
+      "riskDescription": "Generated marketing, heritage or event content contains factual errors and is published under DCT authority.",
+      "assessmentQuestion": "Is generated content fact-checked against an authoritative source before publication?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MANAGE 2.2",
+      "suggestedControls": [
+        "C-025",
+        "C-021"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "bankId": "QB-008",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Arabic dialect and register mismatch",
+      "riskDescription": "Output uses a dialect or register inappropriate for the audience, or mixes Modern Standard Arabic with colloquial forms.",
+      "assessmentQuestion": "Has Arabic output been reviewed by a native-speaker editor for dialect and register?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11",
+      "suggestedControls": [
+        "C-026"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001"
+    },
+    {
+      "bankId": "QB-009",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Heritage or religious terminology error",
+      "riskDescription": "Mistranslation or misuse of heritage, religious or national terminology causes offence or misrepresents culture.",
+      "assessmentQuestion": "Has a cultural or heritage subject-matter expert reviewed terminology handling?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11 / GOVERN 4.1",
+      "suggestedControls": [
+        "C-026",
+        "C-025"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001"
+    },
+    {
+      "bankId": "QB-010",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Publication without editorial sign-off",
+      "riskDescription": "Generated content reaches public channels without a named human approving it.",
+      "assessmentQuestion": "Is there a mandatory editorial approval gate before any generated content is published?",
+      "stage": "Human Oversight & Intervention",
+      "nistAiRmfRef": "GOVERN 3.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-016",
+        "C-018"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "bankId": "QB-011",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Brand and style non-conformance at scale",
+      "riskDescription": "High-volume generation drifts from the DCT brand and style guide faster than review can catch.",
+      "assessmentQuestion": "Are brand and style checks automated or sampled at a rate proportionate to output volume?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MANAGE 4.1",
+      "suggestedControls": [
+        "C-014",
+        "C-025"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-BCP-001"
+    },
+    {
+      "bankId": "QB-012",
+      "aiSystemType": "Content Generation & Translation",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Third-party rights in generated assets",
+      "riskDescription": "Generated text or imagery reproduces third-party protected material without rights to use it.",
+      "assessmentQuestion": "Have rights and provenance been checked for generated assets intended for publication?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MAP 4.1 / GOVERN 6.1",
+      "suggestedControls": [
+        "C-030",
+        "C-020"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-LIN-001"
+    },
+    {
+      "bankId": "QB-013",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Retrieval from superseded documents",
+      "riskDescription": "The system answers from out-of-date or withdrawn source documents that remain in the index.",
+      "assessmentQuestion": "Is there a defined process to remove or supersede documents in the retrieval index?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MAP 2.3 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-013",
+        "C-021"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-REP-001"
+    },
+    {
+      "bankId": "QB-014",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Retrieval access-control bypass",
+      "riskDescription": "Retrieval surfaces content from documents the requesting user is not entitled to see.",
+      "assessmentQuestion": "Do retrieval results respect the same access controls as the underlying document repository?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "MANAGE 2.2 / GOVERN 6.1",
+      "suggestedControls": [
+        "C-005",
+        "C-022"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAC-RBAC-001"
+    },
+    {
+      "bankId": "QB-015",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Citation does not support the claim",
+      "riskDescription": "Answers cite a source that does not actually support the statement made, giving false assurance.",
+      "assessmentQuestion": "Has citation accuracy been tested, not just citation presence?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.9 / MEASURE 2.5",
+      "suggestedControls": [
+        "C-021",
+        "C-011"
+      ],
+      "dctTrustControlId": "CTRL-DCT-EXP-INT-001"
+    },
+    {
+      "bankId": "QB-016",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Personal data ingested into the index",
+      "riskDescription": "Source documents ingested for retrieval contain personal or confidential data not intended for this use.",
+      "assessmentQuestion": "Have source documents been screened for personal and confidential content before ingestion?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MAP 4.1 / MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-005"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-017",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Index staleness",
+      "riskDescription": "Newly published or withdrawn documents are not reflected in the index within an acceptable window.",
+      "assessmentQuestion": "Is index refresh frequency defined and monitored against a documented target?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MANAGE 4.1",
+      "suggestedControls": [
+        "C-013",
+        "C-009"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-REP-001"
+    },
+    {
+      "bankId": "QB-018",
+      "aiSystemType": "Document Intelligence & Knowledge Retrieval (RAG)",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Confident answers from thin evidence",
+      "riskDescription": "Where the corpus has coverage gaps the system still answers confidently rather than declining.",
+      "assessmentQuestion": "Does the system decline or flag low confidence when retrieval returns weak or no evidence?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.6",
+      "suggestedControls": [
+        "C-010",
+        "C-021"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-019",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Forecast used without uncertainty range",
+      "riskDescription": "Point forecasts drive resource or budget decisions with no confidence interval communicated.",
+      "assessmentQuestion": "Are forecasts presented with uncertainty ranges to the people making decisions on them?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.9",
+      "suggestedControls": [
+        "C-010",
+        "C-014"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-020",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Data Quality",
+      "ermCategory": "Operational",
+      "riskName": "Seasonality and event shocks unrepresented",
+      "riskDescription": "Training data does not capture festivals, holidays or exceptional events, so forecasts fail exactly when they matter.",
+      "assessmentQuestion": "Does the training window cover the seasonal and event patterns the forecast will be used across?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MAP 2.3 / MEASURE 2.5",
+      "suggestedControls": [
+        "C-002",
+        "C-013"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-REP-001"
+    },
+    {
+      "bankId": "QB-021",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Drift after tourism pattern change",
+      "riskDescription": "Visitor behaviour shifts and the model degrades without anyone noticing.",
+      "assessmentQuestion": "Is forecast accuracy monitored against actuals on a defined cycle with a retraining trigger?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MANAGE 4.1 / MEASURE 2.4",
+      "suggestedControls": [
+        "C-010",
+        "C-013"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-022",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Self-fulfilling feedback loop",
+      "riskDescription": "Decisions taken on the forecast change the behaviour being forecast, so the model validates its own error.",
+      "assessmentQuestion": "Has the feedback effect of acting on the forecast been considered in evaluation?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MEASURE 2.6 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-010",
+        "C-016"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-023",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Re-identification from small-area aggregates",
+      "riskDescription": "Aggregated visitor data becomes re-identifying at small geographic or temporal granularity.",
+      "assessmentQuestion": "Has a minimum aggregation threshold been set and tested for re-identification risk?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MEASURE 2.10 / MAP 4.1",
+      "suggestedControls": [
+        "C-004",
+        "C-003"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-024",
+      "aiSystemType": "Predictive Analytics & Forecasting",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "Unchallenged reliance in planning",
+      "riskDescription": "Operational plans follow the forecast without human challenge even when it contradicts local knowledge.",
+      "assessmentQuestion": "Is there a documented step where planners can challenge and override the forecast?",
+      "stage": "Human Oversight & Intervention",
+      "nistAiRmfRef": "GOVERN 3.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-016",
+        "C-017"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "bankId": "QB-025",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Performance varies across appearance",
+      "riskDescription": "Accuracy differs by skin tone, dress, head covering or age, disadvantaging some visitor groups.",
+      "assessmentQuestion": "Has accuracy been measured separately across the visitor appearance groups DCT actually serves?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11 / MEASURE 2.1",
+      "suggestedControls": [
+        "C-001",
+        "C-011"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "bankId": "QB-026",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Incidental capture of bystanders",
+      "riskDescription": "Images capture people who are not the subject and have not been informed.",
+      "assessmentQuestion": "Are bystander images minimised, masked or discarded, and is capture notified?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MAP 4.1 / MEASURE 2.10",
+      "suggestedControls": [
+        "C-004",
+        "C-003"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-027",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Artefact or symbol misclassification",
+      "riskDescription": "Heritage artefacts, cultural symbols or religious items are misidentified or mislabelled.",
+      "assessmentQuestion": "Has classification been validated against a curated heritage reference set?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.11",
+      "suggestedControls": [
+        "C-026",
+        "C-011"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001"
+    },
+    {
+      "bankId": "QB-028",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Environmental condition sensitivity",
+      "riskDescription": "Gallery lighting, glass cases, outdoor glare or crowding degrade accuracy below the tested level.",
+      "assessmentQuestion": "Has performance been tested in the actual deployment environments rather than lab conditions?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.6",
+      "suggestedControls": [
+        "C-011",
+        "C-010"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-029",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Image retention and secondary use",
+      "riskDescription": "Captured images are retained beyond the stated purpose or reused for training without a basis.",
+      "assessmentQuestion": "Is image retention time-bound, and is any training reuse covered by the original basis?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MAP 4.1 / GOVERN 1.2",
+      "suggestedControls": [
+        "C-005",
+        "C-029"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-030",
+      "aiSystemType": "Computer Vision & Image Recognition",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Notice in camera-covered areas",
+      "riskDescription": "Visitors are not clearly informed that AI-assisted image capture is operating in an area.",
+      "assessmentQuestion": "Is signage and privacy notice in place, in Arabic and English, wherever capture occurs?",
+      "stage": "Deployment, Release & Transition",
+      "nistAiRmfRef": "GOVERN 4.2 / MAP 5.2",
+      "suggestedControls": [
+        "C-003",
+        "C-024"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001"
+    },
+    {
+      "bankId": "QB-031",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Narrow recommendation loop",
+      "riskDescription": "Visitors are repeatedly shown the same small set of attractions, suppressing discovery and disadvantaging smaller sites.",
+      "assessmentQuestion": "Is recommendation diversity measured and is exposure across attractions monitored?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MEASURE 2.11 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-001",
+        "C-010"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "bankId": "QB-032",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "Commercial fairness between operators",
+      "riskDescription": "Recommendations systematically favour some commercial operators over others without a declared basis.",
+      "assessmentQuestion": "Is the ranking basis documented, defensible and disclosed where operators are affected?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "GOVERN 4.1 / MEASURE 2.11",
+      "suggestedControls": [
+        "C-018",
+        "C-024"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001"
+    },
+    {
+      "bankId": "QB-033",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Behavioural profiling basis unclear",
+      "riskDescription": "Visitor behaviour is profiled to personalise recommendations without a clear lawful basis or notice.",
+      "assessmentQuestion": "Is the lawful basis for behavioural profiling documented and communicated to visitors?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MAP 4.1 / GOVERN 4.2",
+      "suggestedControls": [
+        "C-003",
+        "C-005"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-034",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Cold-start quality",
+      "riskDescription": "First-time visitors with no history receive poor or generic recommendations at the moment of highest influence.",
+      "assessmentQuestion": "Has cold-start performance been evaluated separately from returning-visitor performance?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5",
+      "suggestedControls": [
+        "C-010",
+        "C-011"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-035",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Reputational & Cultural",
+      "ermCategory": "Reputational",
+      "riskName": "Context-inappropriate recommendation",
+      "riskDescription": "Recommendations ignore family, accessibility, religious or cultural context and cause offence or exclusion.",
+      "assessmentQuestion": "Have contextual constraints been encoded and tested, including accessibility and cultural appropriateness?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11 / MAP 1.1",
+      "suggestedControls": [
+        "C-026",
+        "C-023"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-LANG-001"
+    },
+    {
+      "bankId": "QB-036",
+      "aiSystemType": "Recommendation & Personalisation",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Opt-out not offered or not honoured",
+      "riskDescription": "Visitors cannot decline personalisation, or the opt-out is offered but not effective.",
+      "assessmentQuestion": "Is an opt-out available, and has it been tested end to end?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "GOVERN 4.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-003",
+        "C-005"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001"
+    },
+    {
+      "bankId": "QB-037",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Generative AI",
+      "ermCategory": "Operational",
+      "riskName": "Action scope and authority undefined",
+      "riskDescription": "The boundary of what the agent may do, and to what value or scope, is not documented or enforced.",
+      "assessmentQuestion": "Are the agent permitted actions, value limits and scope boundaries documented and technically enforced?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "GOVERN 1.2 / MANAGE 2.2",
+      "suggestedControls": [
+        "C-034",
+        "C-022"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "bankId": "QB-038",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Operational",
+      "ermCategory": "Operational",
+      "riskName": "No rollback for failed action chains",
+      "riskDescription": "A partially completed sequence leaves systems in an inconsistent state with no compensating action.",
+      "assessmentQuestion": "Is there a rollback or compensating transaction for every action the agent can take?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "MANAGE 2.3 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-031",
+        "C-012"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-RBK-001"
+    },
+    {
+      "bankId": "QB-039",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Error propagation across steps",
+      "riskDescription": "An error early in a chain is carried forward and amplified because no step validates the previous one.",
+      "assessmentQuestion": "Are there validation checkpoints between chained steps rather than only at the end?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.6",
+      "suggestedControls": [
+        "C-011",
+        "C-010"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-040",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Security & Adversarial",
+      "ermCategory": "Operational",
+      "riskName": "Over-broad tool credentials",
+      "riskDescription": "The agent holds credentials with wider privileges than its task requires.",
+      "assessmentQuestion": "Are agent credentials scoped to least privilege and rotated on a defined cycle?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "MANAGE 2.2 / GOVERN 6.1",
+      "suggestedControls": [
+        "C-005",
+        "C-022"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAC-RBAC-001"
+    },
+    {
+      "bankId": "QB-041",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Explainability",
+      "ermCategory": "Compliance",
+      "riskName": "Insufficient action audit trail",
+      "riskDescription": "Agent actions cannot be reconstructed after the fact to explain why something happened.",
+      "assessmentQuestion": "Is every agent action logged with its trigger, inputs and outcome, retained and reviewable?",
+      "stage": "Operations & Monitoring",
+      "nistAiRmfRef": "MEASURE 2.8 / MANAGE 4.1",
+      "suggestedControls": [
+        "C-029",
+        "C-014"
+      ],
+      "dctTrustControlId": "CTRL-DCT-RSK-RT-001"
+    },
+    {
+      "bankId": "QB-042",
+      "aiSystemType": "Agentic Workflow & Process Automation",
+      "category": "Ethics & Governance",
+      "ermCategory": "Compliance",
+      "riskName": "No approval gate for irreversible actions",
+      "riskDescription": "The agent can take actions that cannot be undone without a human approving them first.",
+      "assessmentQuestion": "Have irreversible actions been identified and placed behind a mandatory human approval gate?",
+      "stage": "Human Oversight & Intervention",
+      "nistAiRmfRef": "GOVERN 3.2 / MANAGE 2.4",
+      "suggestedControls": [
+        "C-016",
+        "C-034"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "bankId": "QB-043",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "Dialect recognition gap",
+      "riskDescription": "Recognition accuracy for Gulf and Emirati Arabic dialects is materially below Modern Standard Arabic.",
+      "assessmentQuestion": "Has accuracy been measured separately for the dialects visitors actually speak?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.11 / MEASURE 2.1",
+      "suggestedControls": [
+        "C-026",
+        "C-011"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "bankId": "QB-044",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Voice recordings as biometric data",
+      "riskDescription": "Voice recordings may constitute biometric personal data, attracting stricter handling requirements.",
+      "assessmentQuestion": "Has the Data Privacy Officer confirmed whether voice data is treated as biometric in this context?",
+      "stage": "Risk Assessment & Classification",
+      "nistAiRmfRef": "MAP 4.1 / GOVERN 1.1",
+      "suggestedControls": [
+        "C-003",
+        "C-004"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-045",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Data Privacy",
+      "ermCategory": "Compliance",
+      "riskName": "Incidental ambient capture",
+      "riskDescription": "Microphones capture surrounding conversations of people who are not using the system.",
+      "assessmentQuestion": "Is capture limited to the intended speaker, with ambient audio discarded rather than stored?",
+      "stage": "Data Acquisition & Preparation",
+      "nistAiRmfRef": "MEASURE 2.10 / MAP 4.1",
+      "suggestedControls": [
+        "C-004",
+        "C-005"
+      ],
+      "dctTrustControlId": "CTRL-DCT-CON-DM-001"
+    },
+    {
+      "bankId": "QB-046",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Bias & Fairness",
+      "ermCategory": "Compliance",
+      "riskName": "No alternative channel for speech-impaired visitors",
+      "riskDescription": "Visitors who cannot use voice interaction have no equivalent route to the same service.",
+      "assessmentQuestion": "Is a non-voice channel available offering equivalent functionality?",
+      "stage": "Solution Design",
+      "nistAiRmfRef": "MAP 1.1 / MEASURE 2.11",
+      "suggestedControls": [
+        "C-023",
+        "C-016"
+      ],
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "bankId": "QB-047",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Model Performance",
+      "ermCategory": "Operational",
+      "riskName": "Transcription error in noisy conditions",
+      "riskDescription": "Accuracy degrades in crowded halls, outdoor venues or with accented speech, producing wrong actions or answers.",
+      "assessmentQuestion": "Has transcription accuracy been tested in the actual acoustic environments of deployment?",
+      "stage": "Testing & Validation",
+      "nistAiRmfRef": "MEASURE 2.5 / MEASURE 2.6",
+      "suggestedControls": [
+        "C-011",
+        "C-010"
+      ],
+      "dctTrustControlId": "CTRL-DCT-SAF-AT-001"
+    },
+    {
+      "bankId": "QB-048",
+      "aiSystemType": "Speech & Voice Processing",
+      "category": "Regulatory & Compliance",
+      "ermCategory": "Compliance",
+      "riskName": "Consent and notice before voice capture",
+      "riskDescription": "Visitors are not told that voice is being captured and processed, or by whom, before it begins.",
+      "assessmentQuestion": "Is notice given and consent captured before voice processing starts, in Arabic and English?",
+      "stage": "Deployment, Release & Transition",
+      "nistAiRmfRef": "GOVERN 4.2 / MAP 5.2",
+      "suggestedControls": [
+        "C-003",
+        "C-024"
+      ],
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001"
+    }
+  ],
+  "controlLibrary": [
+    {
+      "controlId": "C-001",
+      "category": "Bias & Fairness",
+      "controlName": "Bias Audit",
+      "controlDescription": "Regular third-party or internal audit of model outputs across demographic and language groups using fairness metrics.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "controlId": "C-002",
+      "category": "Bias & Fairness",
+      "controlName": "Fairness Constraints",
+      "controlDescription": "Implement algorithmic fairness constraints (e.g., equalized odds) during model training or output post-processing.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "High",
+      "dctTrustControlId": "CTRL-DCT-FBM-MBT-001"
+    },
+    {
+      "controlId": "C-003",
+      "category": "Bias & Fairness",
+      "controlName": "Representative Training Data",
+      "controlDescription": "Ensure training/grounding datasets are representative of all user groups, languages, and contexts to be served.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "High",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-004",
+      "category": "Data Privacy",
+      "controlName": "Data Anonymization & Minimization",
+      "controlDescription": "Apply anonymization, pseudonymization, or differential privacy; collect only data necessary for the stated purpose.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-005",
+      "category": "Data Privacy",
+      "controlName": "Access Control",
+      "controlDescription": "Role-based access controls on data stores, grounding repositories, and model endpoints; least-privilege by default.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-006",
+      "category": "Data Privacy",
+      "controlName": "Privacy Impact Assessment",
+      "controlDescription": "Conduct a PIA/DPIA before deployment for any system processing personal data; document lawful basis and consent.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-007",
+      "category": "Security & Adversarial",
+      "controlName": "Adversarial Testing / Red Teaming",
+      "controlDescription": "Regular red-team exercises and adversarial robustness testing before go-live and after major changes.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "High",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-008",
+      "category": "Security & Adversarial",
+      "controlName": "Input Validation & Sanitization",
+      "controlDescription": "Sanitize and validate all inputs (user text, files, API payloads) before processing by the AI system.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "controlId": "C-009",
+      "category": "Security & Adversarial",
+      "controlName": "Endpoint & Query Monitoring",
+      "controlDescription": "Real-time monitoring for anomalous query patterns indicating extraction, scraping, or abuse attempts.",
+      "type": "Detective",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "controlId": "C-010",
+      "category": "Model Performance",
+      "controlName": "Continuous Performance Monitoring",
+      "controlDescription": "Automated drift detection on input distributions, output quality, and accuracy in production with alerting.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-011",
+      "category": "Model Performance",
+      "controlName": "Shadow / Staged Deployment",
+      "controlDescription": "Run new models or versions in shadow or pilot mode against live traffic before full deployment.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-012",
+      "category": "Model Performance",
+      "controlName": "Performance SLAs & Rollback",
+      "controlDescription": "Define performance thresholds with automatic alerts and a tested rollback path to a previous version or manual process.",
+      "type": "Corrective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-013",
+      "category": "Explainability",
+      "controlName": "Explainability Methods",
+      "controlDescription": "Implement model-appropriate explanation methods (feature attribution, citation of sources, reasoning summaries).",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "High",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-014",
+      "category": "Explainability",
+      "controlName": "Model Cards & System Documentation",
+      "controlDescription": "Publish model/system cards documenting intended use, data, performance, limitations, and known failure modes.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-015",
+      "category": "Regulatory & Compliance",
+      "controlName": "Compliance Register & Mapping",
+      "controlDescription": "Maintain a register of applicable regulations (UAE PDPL, EU AI Act reference, sectoral rules) mapped to controls.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-016",
+      "category": "Operational",
+      "controlName": "Human-in-the-Loop Review",
+      "controlDescription": "Mandatory human review and approval for high-stakes or public-facing outputs before they take effect.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "controlId": "C-017",
+      "category": "Operational",
+      "controlName": "User Training & AI Literacy",
+      "controlDescription": "Training for staff on system limitations, appropriate reliance, escalation, and override procedures.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "controlId": "C-018",
+      "category": "Ethics & Governance",
+      "controlName": "AI Governance Committee Review",
+      "controlDescription": "Cross-functional committee reviews the use case at intake, before go-live, and at periodic checkpoints.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-019",
+      "category": "Ethics & Governance",
+      "controlName": "AI Policy Framework",
+      "controlDescription": "Formal policies governing AI development, procurement, deployment, monitoring, and decommissioning.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-020",
+      "category": "Third-Party",
+      "controlName": "Vendor AI Risk Assessment",
+      "controlDescription": "Periodic security, privacy, and AI-governance assessments of third-party AI providers, with documented results.",
+      "type": "Detective",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-021",
+      "category": "Generative AI",
+      "controlName": "Grounding & RAG Validation",
+      "controlDescription": "Constrain generation to validated knowledge sources; require source citation; test retrieval scope and permissions.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-022",
+      "category": "Generative AI",
+      "controlName": "Prompt Injection Defense",
+      "controlDescription": "System-prompt hardening, input/output filtering, instruction-hierarchy enforcement, and injection test suites.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "controlId": "C-023",
+      "category": "Generative AI",
+      "controlName": "Content Safety Filters",
+      "controlDescription": "Layered moderation filters on inputs and outputs for harmful, offensive, or off-policy content, tuned for Arabic and English.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-SAC-MHAD-001"
+    },
+    {
+      "controlId": "C-024",
+      "category": "Generative AI",
+      "controlName": "Content Provenance & Labeling",
+      "controlDescription": "Watermark or label AI-generated content; maintain provenance records for published material.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-025",
+      "category": "Generative AI",
+      "controlName": "Human Review of Public Content",
+      "controlDescription": "Editorial review and approval of all AI-generated content before public release.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-026",
+      "category": "Generative AI",
+      "controlName": "Arabic Language & Cultural QA",
+      "controlDescription": "Dedicated QA by qualified Arabic speakers covering linguistic quality and cultural/religious appropriateness.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-027",
+      "category": "Third-Party",
+      "controlName": "Vendor Due Diligence Questionnaire",
+      "controlDescription": "Standardized AI due-diligence questionnaire and contractual clauses (audit rights, data use, change notification).",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-028",
+      "category": "Regulatory & Compliance",
+      "controlName": "UAE PDPL Compliance Assessment",
+      "controlDescription": "Assessment against UAE Personal Data Protection Law: lawful basis, consent, cross-border transfer conditions, DPO sign-off.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-029",
+      "category": "Regulatory & Compliance",
+      "controlName": "Audit Logging & Decision Records",
+      "controlDescription": "Tamper-evident logs of inputs, outputs, model versions, and human overrides sufficient to reconstruct any decision.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-030",
+      "category": "Data Quality",
+      "controlName": "Data Lineage & Provenance Tracking",
+      "controlDescription": "Documented lineage from source systems to model inputs, with quality checks and ownership at each step.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-031",
+      "category": "Operational",
+      "controlName": "AI Incident Response & Kill Switch",
+      "controlDescription": "AI-specific incident playbook, severity ratings, communication plan, and tested capability to disable the system rapidly.",
+      "type": "Corrective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-032",
+      "category": "Ethics & Governance",
+      "controlName": "AI Disclosure Notice",
+      "controlDescription": "Clear notice to users that they are interacting with AI, what it can/cannot do, and how to reach a human.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": ""
+    },
+    {
+      "controlId": "C-033",
+      "category": "Financial",
+      "controlName": "Financial Reconciliation of AI Outputs",
+      "controlDescription": "Independent reconciliation of AI-influenced prices, fees, refunds, and payments against source-of-truth financial records on a defined cycle, with variances investigated and cleared.",
+      "type": "Detective",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-ACC-RC-001"
+    },
+    {
+      "controlId": "C-034",
+      "category": "Financial",
+      "controlName": "Transaction Limits & Approval Thresholds",
+      "controlDescription": "Value caps, rate limits, and mandatory human approval above a defined threshold for any financial action an AI system initiates or recommends.",
+      "type": "Preventive",
+      "maxEffectiveness": "High",
+      "implementationEffort": "Medium",
+      "dctTrustControlId": "CTRL-DCT-ACC-HITL-001"
+    },
+    {
+      "controlId": "C-035",
+      "category": "Financial",
+      "controlName": "AI Consumption Budget & Alerting",
+      "controlDescription": "Consumption budgets, quotas, and rate limits on inference, token, and API usage, with spend alerting and an enforced ceiling.",
+      "type": "Preventive",
+      "maxEffectiveness": "Medium",
+      "implementationEffort": "Low",
+      "dctTrustControlId": "CTRL-DCT-EXP-BNR-001"
+    }
+  ],
+  "sampleUseCase": {
+    "metadata": {
+      "useCaseName": "DCT Visitor Experience Chatbot (GenAI)",
+      "aiSystemType": "Conversational Assistant / Chatbot",
+      "productOwner": "",
+      "businessUnit": "Digital Products & Channels",
+      "assessor": "AI Governance Team",
+      "assessmentDate": "2026-06-11",
+      "reviewCycle": "Quarterly"
+    },
+    "intakeAnswers": {
+      "DCT-SA-DA-IS-01": "Yes",
+      "DCT-SA-DA-IS-02": "No",
+      "DCT-SA-DA-IS-03": "Yes",
+      "DCT-SA-DA-IS-04": "No",
+      "DCT-SA-DA-IS-05": "Yes",
+      "DCT-SA-DA-IS-06": "No",
+      "DCT-SA-DA-IS-07": "No",
+      "DCT-SA-DA-IS-08": "Yes",
+      "DCT-SA-DA-IS-09": "Yes",
+      "DCT-SA-DA-IS-10": "Yes",
+      "DCT-SA-DA-IS-11": "No"
+    },
+    "riskAssessments": {
+      "DCT-SA-DA-RR-001": {
+        "likelihood": 3,
+        "impact": 4,
+        "controlsApplied": "C-018 Governance Committee Review",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-002": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-003": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-004": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-005": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-006": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-008": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-009": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-010": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-011": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-012": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-013": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-014": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-015": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-016": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-017": {
+        "likelihood": 3,
+        "impact": 5,
+        "controlsApplied": "C-004 Anonymization; C-005 Access Control",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-018": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-019": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-020": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-022": {
+        "likelihood": 2,
+        "impact": 4,
+        "controlsApplied": "C-004 Anonymization",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-023": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-024": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-025": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-026": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-027": {
+        "likelihood": 3,
+        "impact": 4,
+        "controlsApplied": "C-001 Bias Audit",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-028": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-029": {
+        "likelihood": 4,
+        "impact": 3,
+        "controlsApplied": "C-026 Arabic QA",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-030": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-031": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-032": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-034": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-035": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-036": {
+        "likelihood": 3,
+        "impact": 4,
+        "controlsApplied": "C-008 Input Validation",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-037": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-038": {
+        "likelihood": 2,
+        "impact": 3,
+        "controlsApplied": "C-009 Query Monitoring",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-039": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-040": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-041": {
+        "likelihood": 4,
+        "impact": 4,
+        "controlsApplied": "C-021 Grounding & RAG Validation; C-025 Human Review",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-042": {
+        "likelihood": 4,
+        "impact": 4,
+        "controlsApplied": "C-022 Prompt Injection Defense",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-043": {
+        "likelihood": 3,
+        "impact": 5,
+        "controlsApplied": "C-021 RAG Validation; C-005 Access Control",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-044": {
+        "likelihood": 3,
+        "impact": 5,
+        "controlsApplied": "C-023 Content Safety Filters; C-025 Human Review",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-045": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-046": {
+        "likelihood": 2,
+        "impact": 4,
+        "controlsApplied": "C-024 Provenance Labeling",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-047": {
+        "likelihood": 4,
+        "impact": 4,
+        "controlsApplied": "C-026 Arabic QA; C-025 Human Review",
+        "controlEffectiveness": "High",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-050": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-051": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-054": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-055": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-056": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-020 Vendor Risk Assessment",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-057": {
+        "likelihood": 4,
+        "impact": 4,
+        "controlsApplied": "C-020 Vendor Assessment; C-011 Staged Deployment",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-058": {
+        "likelihood": 3,
+        "impact": 4,
+        "controlsApplied": "C-020 Vendor Assessment",
+        "controlEffectiveness": "Low",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-059": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-060": {
+        "likelihood": 4,
+        "impact": 5,
+        "controlsApplied": "C-025 Human Review; C-031 Incident Playbook",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-061": {
+        "likelihood": 3,
+        "impact": 3,
+        "controlsApplied": "C-019 AI Policy Framework",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Partially Implemented",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-062": {
+        "likelihood": 3,
+        "impact": 4,
+        "controlsApplied": "C-031 Incident Playbook",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      },
+      "DCT-SA-DA-RR-067": {
+        "likelihood": 3,
+        "impact": 2,
+        "controlsApplied": "C-035 AI Consumption Budget & Alerting",
+        "controlEffectiveness": "Medium",
+        "implementationStatus": "Planned",
+        "treatmentOption": "Treatment",
+        "riskOwner": "",
+        "targetDate": ""
+      }
+    },
+    "actionTracker": [
+      {
+        "actionId": "A-001",
+        "riskId": "DCT-SA-DA-RR-041",
+        "riskName": "Hallucination / fabricated content",
+        "mitigationAction": "Implement source-grounded responses with mandatory citation; block answers outside the validated knowledge base",
+        "actionOwner": "ML Engineering",
+        "priority": "Urgent",
+        "startDate": "2026-06-15",
+        "targetDate": "2026-08-15",
+        "status": "In Progress",
+        "percentComplete": 30
+      },
+      {
+        "actionId": "A-002",
+        "riskId": "DCT-SA-DA-RR-042",
+        "riskName": "Prompt injection / jailbreak",
+        "mitigationAction": "Deploy prompt-injection test suite and output filtering; harden system prompts before public launch",
+        "actionOwner": "Security Team",
+        "priority": "Urgent",
+        "startDate": "2026-06-15",
+        "targetDate": "2026-07-31",
+        "status": "In Progress",
+        "percentComplete": 45
+      },
+      {
+        "actionId": "A-003",
+        "riskId": "DCT-SA-DA-RR-060",
+        "riskName": "Public trust erosion",
+        "mitigationAction": "Stand up AI incident playbook with comms plan and tested kill switch for the chatbot",
+        "actionOwner": "AI Governance Team",
+        "priority": "Urgent",
+        "startDate": "2026-06-20",
+        "targetDate": "2026-08-31",
+        "status": "Not Started",
+        "percentComplete": 0
+      },
+      {
+        "actionId": "A-004",
+        "riskId": "DCT-SA-DA-RR-047",
+        "riskName": "Arabic output quality & appropriateness",
+        "mitigationAction": "Establish Arabic linguistic and cultural QA gate covering top 200 visitor intents",
+        "actionOwner": "Content & Comms",
+        "priority": "High",
+        "startDate": "2026-06-15",
+        "targetDate": "2026-07-31",
+        "status": "In Progress",
+        "percentComplete": 25
+      },
+      {
+        "actionId": "A-005",
+        "riskId": "DCT-SA-DA-RR-057",
+        "riskName": "Unmanaged vendor model changes",
+        "mitigationAction": "Add vendor change-notification and model-version pinning clauses; enable staged rollout of vendor updates",
+        "actionOwner": "Procurement / IT",
+        "priority": "High",
+        "startDate": "2026-07-01",
+        "targetDate": "2026-09-30",
+        "status": "Not Started",
+        "percentComplete": 0
+      },
+      {
+        "actionId": "A-006",
+        "riskId": "DCT-SA-DA-RR-017",
+        "riskName": "Personal data exposure",
+        "mitigationAction": "Complete PDPL assessment incl. cross-border transfer conditions with vendor hosting region confirmation",
+        "actionOwner": "Data Protection Officer",
+        "priority": "High",
+        "startDate": "2026-06-15",
+        "targetDate": "2026-07-15",
+        "status": "In Progress",
+        "percentComplete": 60
+      }
+    ]
+  }
+}

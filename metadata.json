@@ -1,0 +1,6 @@
+{
+  "name": "AI Risk Advisor",
+  "description": "Executive AI Risk Categorization & Assessment workspace aligned to the DCT AI Risk Categorization & Assessment Framework (DCT-ERM-PY-001).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
